@@ -7,6 +7,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
 
+import langage.Interpreteur;
+import langage.Registre;
 import model.Simulation;
 import model.balise.Balise;
 import model.satellite.Satellite;
@@ -19,6 +21,7 @@ import nicellipse.component.NiSpace;
 public class FenetreSimulation {
     private static final int HAUTEUR_BARRE = 40;
     private static final int LARGEUR_LOG = 320;
+    private static final int HAUTEUR_CONSOLE = 280;
     private static final int IMAGES_PAR_SECONDE_INITIALES = 20;
 
     private final NiSpace espace;
@@ -32,9 +35,13 @@ public class FenetreSimulation {
         vue.suivre(simulation);
 
         int hauteurTotale = repere.getHauteurPx() + HAUTEUR_BARRE;
-        VueLog log = new VueLog(LARGEUR_LOG, hauteurTotale);
+        VueLog log = new VueLog(LARGEUR_LOG, hauteurTotale - HAUTEUR_CONSOLE);
         log.setLocation(repere.getLargeurPx(), 0);
         log.suivre(simulation);
+
+        ConsoleCommandes console = new ConsoleCommandes(LARGEUR_LOG, HAUTEUR_CONSOLE,
+                new Interpreteur(simulation, new Registre(), vue), vue::repaint);
+        console.setLocation(repere.getLargeurPx(), hauteurTotale - HAUTEUR_CONSOLE);
 
         Animation animation = new Animation(simulation, 1000 / IMAGES_PAR_SECONDE_INITIALES);
 
@@ -63,6 +70,7 @@ public class FenetreSimulation {
         espace.add(barre);
         espace.add(vue);
         espace.add(log);
+        espace.add(console);
 
         animation.demarrer();
     }

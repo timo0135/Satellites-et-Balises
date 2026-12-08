@@ -51,6 +51,10 @@ public class GestionnaireCommunication {
         return balise.getPosition().getAltitude() >= 0 && distance <= portee;
     }
 
+    public double getCirconference() {
+        return circonference;
+    }
+
     public double getPortee() {
         return portee;
     }

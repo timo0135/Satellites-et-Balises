@@ -62,6 +62,13 @@ public abstract class VueEntite extends NiShape {
         ToolTipManager.sharedInstance().registerComponent(this);
     }
 
+    private transient Color teinte;
+
+    /** @param teinte couleur du halo, ou null pour aucun */
+    public void setTeinte(Color teinte) {
+        this.teinte = teinte;
+    }
+
     public Entite getEntite() {
         return entite;
     }
@@ -108,6 +115,14 @@ public abstract class VueEntite extends NiShape {
      * (coordonnees de la vue de la simulation). Par defaut : la traine.
      */
     public void dessinerDecor(Graphics2D g, Repere repere) {
+        if (teinte != null) { // halo de la couleur choisie par « colorer »
+            Point c = ancre();
+            g.setColor(new Color(teinte.getRed(), teinte.getGreen(), teinte.getBlue(), 90));
+            g.fillOval(c.x - 24, c.y - 24, 48, 48);
+            g.setColor(teinte);
+            g.setStroke(new BasicStroke(2f));
+            g.drawOval(c.x - 24, c.y - 24, 48, 48);
+        }
         if (trace.size() < 2) {
             return;
         }

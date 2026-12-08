@@ -1,0 +1,14 @@
+// Tous les deplacements, puis des changements en cours de route.
+vider
+creer satellite S1 longitude 0 orbite circulaire(2)
+
+creer balise H longitude 100 altitude -60  deplacement horizontal(1.5)
+creer balise V longitude 300 altitude -30  deplacement vertical(2, -250, -30)
+creer balise W longitude 500 altitude -120 deplacement sinusoidal(1.2, 40, 60, -120)
+creer balise P longitude 700               deplacement profondeur(-220, 3)
+creer balise I longitude 900 altitude -150 deplacement immobile
+
+avancer 60
+changer H deplacement vertical(3, -200, -20)
+changer I deplacement horizontal(-2)
+changer S1 orbite circulaire(6)

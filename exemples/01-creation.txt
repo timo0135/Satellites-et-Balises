@@ -1,0 +1,9 @@
+// Creer des satellites et des balises, les equiper.
+vider
+creer satellite S1 longitude 0 altitude 220 orbite circulaire(3)
+creer satellite GEO longitude 750 altitude 260 orbite geostationnaire
+
+creer balise B1 longitude 150 altitude -60 memoire 20 deplacement horizontal(0.8)
+creer balise B2 longitude 700 altitude -200 memoire 24
+equiper B1 thermometre, salinometre
+equiper B2 courantometre, turbidite

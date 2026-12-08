@@ -1,0 +1,14 @@
+// Collecte, remontee, transmission, reprise : une balise sous un geostationnaire.
+vider
+creer satellite GEO longitude 500 altitude 250
+creer balise B longitude 520 altitude -150 memoire 8
+equiper B thermometre, salinometre
+
+avancer 45      // la memoire se remplit, la balise commence a remonter
+avancer 60      // elle transmet puis redescend
+
+// forcer une remontee sans attendre que la memoire soit pleine
+creer balise C longitude 450 altitude -100 memoire 40
+equiper C courantometre
+avancer 25
+remonter C

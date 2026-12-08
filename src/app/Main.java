@@ -1,7 +1,13 @@
 package app;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import javax.swing.SwingUtilities;
 
+import langage.Analyseur;
+import langage.Interpreteur;
 import model.Simulation;
 import model.balise.Balise;
 import model.communication.GestionnaireCommunication;
@@ -25,12 +31,23 @@ import vue.Repere;
 public class Main {
     private static final double LARGEUR_MONDE = 1000;
 
-    public static void main(String[] args) {
+    /**
+     * Sans argument : la demonstration. Avec un argument : la simulation est
+     * construite par le programme de commandes contenu dans ce fichier.
+     */
+    public static void main(String[] args) throws IOException {
+        Simulation depart = args.length == 0 ? creerSimulation() : charger(Path.of(args[0]));
         SwingUtilities.invokeLater(() -> {
-            Simulation simulation = creerSimulation();
+            Simulation simulation = depart;
             Repere repere = new Repere(LARGEUR_MONDE, -300, 300, 1000, 600);
             new FenetreSimulation(simulation, repere).ouvrir();
         });
+    }
+
+    static Simulation charger(Path fichier) throws IOException {
+        Simulation simulation = new Simulation(new GestionnaireCommunication(100, LARGEUR_MONDE));
+        new Analyseur().analyser(Files.readString(fichier)).accepter(new Interpreteur(simulation));
+        return simulation;
     }
 
     static Simulation creerSimulation() {

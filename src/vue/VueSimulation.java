@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 import eventHandler.EventHandler;
+import langage.Personnalisation;
 import model.Entite;
 import model.Simulation;
 import model.communication.Transfert;
@@ -39,7 +40,7 @@ import nicellipse.component.NiRectangle;
  * C'est un {@link SimulationListener} : elle reagit aux evenements. Le choix de
  * la vue d'une entite passe par un registre type -&gt; fabrique.
  */
-public class VueSimulation extends NiRectangle implements SimulationListener {
+public class VueSimulation extends NiRectangle implements SimulationListener, Personnalisation {
     private static final long serialVersionUID = 1L;
 
     private final transient Repere repere;
@@ -80,6 +81,15 @@ public class VueSimulation extends NiRectangle implements SimulationListener {
         eventHandler.registerListener(TransfertTermineEvent.class, this);
         eventHandler.registerListener(TransfertInterrompuEvent.class, this);
         eventHandler.registerListener(PasDeTempsEvent.class, this);
+    }
+
+    @Override
+    public void colorer(Entite entite, Integer rvb) {
+        VueEntite vue = vues.get(entite);
+        if (vue != null) {
+            vue.setTeinte(rvb == null ? null : new Color(rvb));
+            this.repaint();
+        }
     }
 
     @Override

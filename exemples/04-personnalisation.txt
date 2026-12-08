@@ -1,0 +1,17 @@
+// Couleurs, positions, equipement retire, suppression et repetitions.
+vider
+creer satellite GEO longitude 300 altitude 250
+repeter 1 {
+    creer balise A longitude 200 altitude -80  deplacement horizontal(1)
+    creer balise B longitude 400 altitude -160
+}
+equiper A thermometre, salinometre, courantometre
+desequiper A salinometre
+colorer A rouge
+colorer B #00E5FF
+colorer GEO jaune
+placer B longitude 600 altitude -220
+repeter 3 {
+    avancer 10
+}
+supprimer B
