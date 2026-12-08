@@ -3,6 +3,7 @@ package model.instrument;
 import model.mesure.Mesure;
 import model.mesure.MesureTemperature;
 
+/** Temperature : diminue avec la profondeur (modele simplifie). */
 public class Thermometre implements Instrument {
 
     @Override

@@ -69,6 +69,10 @@ public abstract class VueEntite extends NiShape {
         this.teinte = teinte;
     }
 
+    public Color getTeinte() {
+        return teinte;
+    }
+
     public Entite getEntite() {
         return entite;
     }

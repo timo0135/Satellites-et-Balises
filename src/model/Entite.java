@@ -1,5 +1,6 @@
 package model;
 
+/** Ce qui est commun aux balises et aux satellites : un identifiant, une position et une mise a jour a chaque pas. */
 public abstract class Entite {
     private final String id;
     private final Position position;

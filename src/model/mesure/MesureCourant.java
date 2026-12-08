@@ -2,6 +2,7 @@ package model.mesure;
 
 import model.Position;
 
+/** Vitesse (m/s) et direction (degres) du courant. */
 public class MesureCourant extends Mesure {
     private final double vitesse;
     private final double direction;

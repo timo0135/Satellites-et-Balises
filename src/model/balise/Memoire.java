@@ -5,6 +5,7 @@ import java.util.List;
 
 import model.mesure.Mesure;
 
+/** Memoire de capacite limitee dans laquelle la balise range ses mesures. */
 public class Memoire {
     private final int capacite;
     private final List<Mesure> mesures = new ArrayList<>();

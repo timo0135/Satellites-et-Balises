@@ -92,6 +92,17 @@ public class VueSimulation extends NiRectangle implements SimulationListener, Pe
         }
     }
 
+    /** Les couleurs choisies, par identifiant d'entite (pour la sauvegarde). */
+    public Map<String, Integer> getCouleurs() {
+        Map<String, Integer> couleurs = new LinkedHashMap<>();
+        vues.forEach((entite, vue) -> {
+            if (vue.getTeinte() != null) {
+                couleurs.put(entite.getId(), vue.getTeinte().getRGB() & 0xFFFFFF);
+            }
+        });
+        return couleurs;
+    }
+
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);

@@ -3,11 +3,16 @@ package app;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import javax.swing.SwingUtilities;
 
 import langage.Analyseur;
 import langage.Interpreteur;
+import langage.Personnalisation;
+import langage.Registre;
+import model.Entite;
 import model.Simulation;
 import model.balise.Balise;
 import model.communication.GestionnaireCommunication;
@@ -25,6 +30,9 @@ import model.instrument.Thermometre;
 import model.satellite.Geostationnaire;
 import model.satellite.OrbiteCirculaire;
 import model.satellite.Satellite;
+import persistance.Archiviste;
+import persistance.MementoSimulation;
+import persistance.Sauvegarde;
 import vue.FenetreSimulation;
 import vue.Repere;
 
@@ -32,21 +40,45 @@ public class Main {
     private static final double LARGEUR_MONDE = 1000;
 
     /**
-     * Sans argument : la demonstration. Avec un argument : la simulation est
-     * construite par le programme de commandes contenu dans ce fichier.
+     * Sans argument : la demonstration. Avec un fichier « .sauvegarde » : la
+     * simulation reprend, en pause. Avec un autre fichier : elle est construite
+     * par le programme de commandes qu'il contient.
      */
     public static void main(String[] args) throws IOException {
-        Simulation depart = args.length == 0 ? creerSimulation() : charger(Path.of(args[0]));
+        if (args.length > 0 && args[0].endsWith(Sauvegarde.EXTENSION)) {
+            MementoSimulation memento = new Sauvegarde().lire(Path.of(args[0]));
+            ouvrir(new Archiviste().restaurer(memento), memento.couleurs(), false);
+            return;
+        }
+        Map<Entite, Integer> choisies = new LinkedHashMap<>();
+        Simulation depart = args.length == 0 ? creerSimulation()
+                : charger(Path.of(args[0]), choisies::put);
+        Map<String, Integer> couleurs = new LinkedHashMap<>();
+        choisies.forEach((entite, rvb) -> {
+            if (rvb != null && depart.getEntite(entite.getId()) == entite) {
+                couleurs.put(entite.getId(), rvb);
+            }
+        });
+        ouvrir(depart, couleurs, true);
+    }
+
+    private static void ouvrir(Simulation simulation, Map<String, Integer> couleurs,
+                               boolean enMarche) {
         SwingUtilities.invokeLater(() -> {
-            Simulation simulation = depart;
             Repere repere = new Repere(LARGEUR_MONDE, -300, 300, 1000, 600);
-            new FenetreSimulation(simulation, repere).ouvrir();
+            new FenetreSimulation(simulation, repere, couleurs, enMarche).ouvrir();
         });
     }
 
     static Simulation charger(Path fichier) throws IOException {
+        return charger(fichier, (entite, rvb) -> { });
+    }
+
+    private static Simulation charger(Path fichier, Personnalisation personnalisation)
+            throws IOException {
         Simulation simulation = new Simulation(new GestionnaireCommunication(100, LARGEUR_MONDE));
-        new Analyseur().analyser(Files.readString(fichier)).accepter(new Interpreteur(simulation));
+        new Analyseur().analyser(Files.readString(fichier))
+                .accepter(new Interpreteur(simulation, new Registre(), personnalisation));
         return simulation;
     }
 

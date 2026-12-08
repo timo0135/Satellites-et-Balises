@@ -3,6 +3,7 @@ package model.instrument;
 import model.mesure.Mesure;
 import model.mesure.MesureSalinite;
 
+/** Salinite : augmente un peu avec la profondeur (modele simplifie). */
 public class Salinometre implements Instrument {
 
     @Override

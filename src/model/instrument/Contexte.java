@@ -2,6 +2,7 @@ package model.instrument;
 
 import model.Position;
 
+/** Ou et quand une mesure est faite. */
 public class Contexte {
     private final Position position;
     private final double instant;

@@ -1,0 +1,63 @@
+@startuml diagramme-classes-v5
+
+title Satellites et balises - V5 : sauvegarde et reprise (Memento)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 30
+skinparam ranksep 50
+hide empty members
+
+package "persistance" {
+  class Sauvegarde <<gardien>> {
+    + ecrire(m : MementoSimulation, f : Path)
+    + lire(f : Path) : MementoSimulation
+  }
+  class Archiviste {
+    + capturer(s : Simulation, couleurs) : MementoSimulation
+    + restaurer(m : MementoSimulation) : Simulation
+  }
+  class Catalogue {
+    + enregistrer(classe, nom, lire, creer)
+    + capturer(objet) : MementoObjet
+    + restaurer(m : MementoObjet, type) : Object
+  }
+  class MementoSimulation <<memento>> {
+    tempsCourant, portee, circonference
+    couleurs
+  }
+  interface MementoEntite
+  class MementoBalise {
+    position, capaciteMemoire
+  }
+  class MementoSatellite {
+    position, disponible
+  }
+  class MementoTransfert {
+    idBalise, idSatellite
+    nombreMesures, pasEcoules, etat
+  }
+  class MementoObjet {
+    type : String
+    valeurs : Map
+  }
+}
+
+class "Simulation" as Simulation <<originator>>
+class FenetreSimulation
+
+MementoEntite <|.. MementoBalise
+MementoEntite <|.. MementoSatellite
+MementoSimulation *-- "*" MementoEntite
+MementoSimulation *-- "*" MementoTransfert
+MementoBalise *-- "*" MementoObjet : deplacement, activite,\ninstruments, memoire
+MementoSatellite *-- "*" MementoObjet : orbite,\ndonnees recues
+
+Archiviste --> Catalogue
+Archiviste ..> Simulation : capture / reconstruit
+Archiviste ..> MementoSimulation : cree / lit
+Sauvegarde ..> MementoSimulation : ecrit / relit
+
+FenetreSimulation ..> Archiviste
+FenetreSimulation ..> Sauvegarde
+
+@enduml

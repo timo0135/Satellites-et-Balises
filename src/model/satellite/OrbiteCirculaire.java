@@ -1,5 +1,6 @@
 package model.satellite;
 
+/** Tour de la Terre a vitesse constante, toujours dans le meme sens. */
 public class OrbiteCirculaire implements Orbite {
     private final double circonference;
     private final double vitesse; // longitude parcourue par pas de temps, > 0

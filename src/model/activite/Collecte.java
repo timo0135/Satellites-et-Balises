@@ -40,6 +40,16 @@ public class Collecte implements Activite {
         this.enDescente = true;
     }
 
+    /** Reconstruit une collecte dans l'etat ou elle avait ete sauvegardee. */
+    public Collecte(int periode, int pas, double profondeurCible, double vitesseDescente,
+                    boolean enDescente) {
+        this.periode = periode;
+        this.pas = pas;
+        this.profondeurCible = profondeurCible;
+        this.vitesseDescente = vitesseDescente;
+        this.enDescente = enDescente;
+    }
+
     @Override
     public void agir(Balise balise) {
         if (enDescente) {
@@ -83,6 +93,14 @@ public class Collecte implements Activite {
 
     public int getPas() {
         return pas;
+    }
+
+    public double getProfondeurCible() {
+        return profondeurCible;
+    }
+
+    public double getVitesseDescente() {
+        return vitesseDescente;
     }
 
     public boolean estEnDescente() {

@@ -42,6 +42,12 @@ public class Simulation {
         this.gestionnaire = gestionnaire;
     }
 
+    /** Simulation reprise a un instant donne (voir le package persistance). */
+    public Simulation(GestionnaireCommunication gestionnaire, int tempsCourant) {
+        this(gestionnaire);
+        this.tempsCourant = tempsCourant;
+    }
+
     /**
      * Un pas de temps : les entites se mettent a jour, les communications sont
      * detectees, les transferts avancent, puis la fin du pas est annoncee.

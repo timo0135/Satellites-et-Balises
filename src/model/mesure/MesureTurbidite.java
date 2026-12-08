@@ -2,6 +2,7 @@ package model.mesure;
 
 import model.Position;
 
+/** Turbidite en NTU. */
 public class MesureTurbidite extends Mesure {
     private final double turbidite;
 

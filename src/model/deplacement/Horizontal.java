@@ -3,6 +3,7 @@ package model.deplacement;
 import model.Position;
 import model.balise.Balise;
 
+/** Deplacement a profondeur constante, a vitesse fixe. */
 public class Horizontal implements Deplacement {
     private final double dx;
 

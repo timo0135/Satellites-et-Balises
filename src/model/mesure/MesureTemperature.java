@@ -2,6 +2,7 @@ package model.mesure;
 
 import model.Position;
 
+/** Temperature en degres Celsius. */
 public class MesureTemperature extends Mesure {
     private final double temperature;
 

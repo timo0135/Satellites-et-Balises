@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/** Garde les ecouteurs par classe d'evenement et leur transmet les evenements envoyes. */
 public class EventHandler {
 
 	private final Map<Class<? extends AbstractEvent>, List<Object>> listeners = new HashMap<>();
