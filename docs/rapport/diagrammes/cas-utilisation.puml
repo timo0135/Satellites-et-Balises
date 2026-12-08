@@ -1,0 +1,28 @@
+@startuml cas-utilisation
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+left to right direction
+actor Utilisateur
+rectangle "Satellites et balises" {
+  usecase "Observer la simulation" as observer
+  usecase "Mettre en pause,\nrégler la vitesse" as pause
+  usecase "Consulter le détail\nd'une entité" as detail
+  usecase "Suivre le journal\ndes événements" as journal
+  usecase "Exécuter des commandes" as commandes
+  usecase "Charger un programme" as charger
+  usecase "Sauvegarder" as sauver
+  usecase "Reprendre une\nsimulation" as reprendre
+}
+Utilisateur --> observer
+Utilisateur --> pause
+Utilisateur --> detail
+Utilisateur --> journal
+Utilisateur --> commandes
+Utilisateur --> sauver
+Utilisateur --> reprendre
+charger ..> commandes : <<extend>>
+detail ..> observer : <<extend>>
+@enduml

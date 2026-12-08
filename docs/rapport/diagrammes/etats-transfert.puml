@@ -1,0 +1,16 @@
+@startuml etats-transfert
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+state "En attente" as attente
+state "En cours" as cours
+state "Terminé" as termine
+[*] --> attente : à portée et satellite libre\n/ satellite occupé
+attente --> cours : premier pas
+cours --> cours : pas suivant [données restantes]
+cours --> termine : dernier pas\n/ mesures données au satellite,\nsatellite libéré
+termine --> [*]
+cours --> [*] : hors de portée ou entité supprimée\n/ interrompu, satellite libéré
+@enduml

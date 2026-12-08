@@ -1,0 +1,33 @@
+@startuml sequence-commande
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+actor Utilisateur
+participant ConsoleCommandes as C
+participant Analyseur as A
+participant "Parser ANTLR" as P
+participant ConstructeurAst as K
+participant Programme
+participant Interpreteur as I
+participant Registre as R
+participant Simulation as S
+
+Utilisateur -> C : Exécuter
+C -> A : analyser(texte)
+A -> P : programme()
+P --> A : arbre syntaxique
+A -> K : programme(arbre)
+K --> A : Programme
+A --> C : Programme
+C -> Programme : accepter(interpreteur)
+Programme -> I : visiterProgramme(this)
+loop chaque instruction (ex. créer une balise)
+  I -> I : instruction.accepter(this)\nvisiterCreerBalise(i)
+  I -> R : deplacement(specification)
+  R --> I : Deplacement
+  I -> S : ajouter(balise)
+end
+C --> Utilisateur : « OK » ou erreur avec sa ligne
+@enduml

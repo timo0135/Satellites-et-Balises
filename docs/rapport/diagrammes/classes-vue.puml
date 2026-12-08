@@ -1,0 +1,45 @@
+@startuml classes-vue
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+class Simulation
+class EventHandler {
+  + registerListener(type, ecouteur)
+  + send(e : AbstractEvent)
+}
+abstract class AbstractEvent {
+  + {abstract} sendTo(cible)
+}
+interface SimulationListener
+class VueSimulation
+class VueLog
+abstract class VueEntite {
+  # {abstract} dessiner(g)
+}
+class VueBalise
+class VueSatellite
+class Repere
+class FondMonde
+class Animation
+class FenetreSimulation
+class ConsoleCommandes
+
+Simulation --> EventHandler
+EventHandler ..> AbstractEvent : envoie
+AbstractEvent ..> SimulationListener : appelle
+SimulationListener <|.. VueSimulation
+SimulationListener <|.. VueLog
+VueSimulation o-- "*" VueEntite
+VueSimulation --> Repere
+VueSimulation --> FondMonde
+VueEntite <|-- VueBalise
+VueEntite <|-- VueSatellite
+Animation --> Simulation : tick()
+FenetreSimulation *-- VueSimulation
+FenetreSimulation *-- VueLog
+FenetreSimulation *-- ConsoleCommandes
+FenetreSimulation *-- Animation
+note right of AbstractEvent : un événement par fait :\nentité ajoutée, déplacée,\nmesure, activité, transfert...
+@enduml

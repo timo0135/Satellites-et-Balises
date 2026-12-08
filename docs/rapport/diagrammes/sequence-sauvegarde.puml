@@ -1,0 +1,35 @@
+@startuml sequence-sauvegarde
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+actor Utilisateur
+participant FenetreSimulation as F
+participant Archiviste as A
+participant Catalogue as C
+participant Sauvegarde as S
+database Fichier
+
+== Sauvegarde (animation suspendue) ==
+Utilisateur -> F : Sauvegarder
+F -> A : capturer(simulation, couleurs)
+loop chaque comportement, instrument, mesure
+  A -> C : capturer(objet)
+  C --> A : MementoObjet
+end
+A --> F : MementoSimulation
+F -> S : ecrire(memento, fichier)
+S -> Fichier : écriture puis renommage
+
+== Application fermée puis relancée ==
+Utilisateur -> F : Ouvrir
+F -> S : lire(fichier)
+S -> Fichier : lecture filtrée
+S --> F : MementoSimulation
+F -> A : restaurer(memento)
+A -> A : recréer les entités (via Catalogue)
+A -> A : relier les transferts par identifiant
+A --> F : Simulation
+F --> Utilisateur : nouvelle fenêtre, en pause
+@enduml

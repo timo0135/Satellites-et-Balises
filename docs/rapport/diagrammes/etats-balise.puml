@@ -1,0 +1,17 @@
+@startuml etats-balise
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+[*] --> Collecte
+state Collecte {
+  state "Relevés (tous les 10 pas)" as releves
+  state "Descente (sans mesurer)" as descente
+  [*] --> releves
+  descente --> releves : profondeur quittée atteinte
+}
+Collecte --> Remontee : mémoire pleine\nou commande « remonter »
+Remontee --> Transmission : altitude = 0
+Transmission --> descente : mémoire vide
+@enduml

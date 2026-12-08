@@ -1,0 +1,90 @@
+@startuml classes-langage
+
+skinparam dpi 150
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 30
+skinparam ranksep 50
+hide empty members
+
+package "langage.ast (representation abstraite)" {
+  class Programme {
+    - instructions : List<Instruction>
+    + accepter(v : Visiteur)
+  }
+  interface Instruction {
+    + accepter(v : Visiteur)
+    + ligne() : int
+  }
+  class CreerSatellite
+  class CreerBalise
+  class Supprimer
+  class Equiper
+  class Placer
+  class Colorer
+  class Avancer
+  class Repeter
+  class "... (Vider, Desequiper,\nChangerDeplacement,\nChangerOrbite, Remonter)" as Autres
+  class Visiteur {
+    + visiterProgramme(p : Programme)
+    + visiterCreerBalise(i : CreerBalise)
+    + visiter...(i)
+  }
+}
+
+package "langage" {
+  class Analyseur {
+    + analyser(texte : String) : Programme
+  }
+  class ConstructeurAst
+  class Interpreteur
+  class Afficheur
+  class Registre {
+    + deplacement(s : Specification) : Deplacement
+    + orbite(s : Specification, c : double) : Orbite
+    + instrument(nom : String) : Instrument
+  }
+  interface Personnalisation {
+    + colorer(e : Entite, rvb : Integer)
+  }
+}
+
+package "langage.antlr (genere)" {
+  class CommandesLexer
+  class CommandesParser
+}
+
+class Simulation
+class VueSimulation
+class ConsoleCommandes
+
+Programme o-- "*" Instruction
+Instruction <|.. CreerSatellite
+Instruction <|.. CreerBalise
+Instruction <|.. Supprimer
+Instruction <|.. Equiper
+Instruction <|.. Placer
+Instruction <|.. Colorer
+Instruction <|.. Avancer
+Instruction <|.. Repeter
+Instruction <|.. Autres
+Repeter o-- "*" Instruction : corps
+Instruction ..> Visiteur : accepter
+
+Visiteur <|-- Interpreteur
+Visiteur <|-- Afficheur
+
+Analyseur ..> CommandesLexer
+Analyseur ..> CommandesParser
+Analyseur ..> ConstructeurAst
+ConstructeurAst ..> Programme : construit
+
+Interpreteur --> Simulation : pilote
+Interpreteur --> Registre
+Interpreteur --> Personnalisation
+Personnalisation <|.. VueSimulation
+ConsoleCommandes ..> Analyseur
+ConsoleCommandes --> Interpreteur
+
+@enduml

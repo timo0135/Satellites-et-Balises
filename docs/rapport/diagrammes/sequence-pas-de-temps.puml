@@ -1,0 +1,39 @@
+@startuml sequence-pas-de-temps
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+participant Animation
+participant Simulation
+participant Balise
+participant Activite
+participant "Gestionnaire\nCommunication" as G
+participant Transfert
+participant Satellite
+participant "EventHandler" as E
+
+Animation -> Simulation : tick()
+loop chaque entité
+  Simulation -> Balise : mettreAJour()
+  Balise -> Activite : agir(this)
+  Balise -> Activite : suivante(this)
+  Simulation -> E : EntiteDeplaceeEvent
+end
+Simulation -> G : detecter(this)
+opt balise en attente et satellite libre à portée
+  G -> Transfert ** : new
+  Transfert -> Satellite : setDisponible(false)
+  G -> Simulation : demarrerTransfert(t)
+  Simulation -> E : TransfertDemarreEvent
+end
+loop chaque transfert
+  Simulation -> Transfert : avancer()
+  opt dernier pas
+    Transfert -> Balise : vider la mémoire
+    Transfert -> Satellite : recevoir(mesures)
+    Simulation -> E : TransfertTermineEvent
+  end
+end
+Simulation -> E : PasDeTempsEvent
+@enduml
