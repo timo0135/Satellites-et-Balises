@@ -1,6 +1,6 @@
 @startuml diagramme-evenements-v1
 
-title Satellites et balises - V1 : les evenements (comme le TP Account)
+title Satellites et balises - V1 : les evenements
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam nodesep 40
