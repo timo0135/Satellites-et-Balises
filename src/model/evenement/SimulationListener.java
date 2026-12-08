@@ -18,4 +18,10 @@ public interface SimulationListener {
 	default void mesureEffectuee(MesureEffectueeEvent e) {}
 
 	default void activiteChangee(ActiviteChangeeEvent e) {}
+
+	default void transfertDemarre(TransfertDemarreEvent e) {}
+
+	default void transfertTermine(TransfertTermineEvent e) {}
+
+	default void transfertInterrompu(TransfertInterrompuEvent e) {}
 }

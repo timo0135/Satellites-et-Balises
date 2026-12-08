@@ -20,8 +20,40 @@ public class VueSatellite extends VueEntite {
     private static final int LARGEUR = 48;
     private static final int HAUTEUR = 34;
 
-    public VueSatellite(Satellite satellite) {
+    private final transient Satellite satellite;
+    private final double portee;
+
+    /** @param portee portee de communication, en unites du monde */
+    public VueSatellite(Satellite satellite, double portee) {
         super(satellite, LARGEUR, HAUTEUR, 19, 45, new Color(0xFFD27A));
+        this.satellite = satellite;
+        this.portee = portee;
+    }
+
+    /**
+     * Sous la traine, le faisceau de couverture jusqu'a la mer : vert quand le
+     * satellite est disponible, orange quand il est occupe.
+     */
+    @Override
+    public void dessinerDecor(Graphics2D g, Repere repere) {
+        int largeur = repere.getLargeurPx();
+        int demi = (int) Math.round(portee * largeur / repere.getLargeurMonde());
+        java.awt.Point haut = ancre();
+        int surface = repere.ordonnee(0);
+        g.setColor(satellite.estDisponible()
+                ? new Color(120, 255, 170, 22) : new Color(255, 170, 60, 40));
+        for (int x : new int[] {haut.x - largeur, haut.x, haut.x + largeur}) { // monde circulaire
+            g.fillPolygon(new int[] {x - 4, x + 4, x + demi, x - demi},
+                    new int[] {haut.y, haut.y, surface, surface}, 4);
+        }
+        super.dessinerDecor(g, repere);
+    }
+
+    @Override
+    protected String infobulle() {
+        return "<html>" + super.infobulle()
+                + "<br>" + (satellite.estDisponible() ? "disponible" : "en communication")
+                + "<br>mesures reçues : " + satellite.getDonneesRecues().size() + "</html>";
     }
 
     @Override

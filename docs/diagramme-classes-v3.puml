@@ -1,0 +1,89 @@
+@startuml diagramme-classes-v3
+
+title Satellites et balises - V3 : la communication
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 50
+hide empty members
+
+' Seules les classes touchees par la v3 sont detaillees.
+' Le reste : diagramme-classes-v1.puml et diagramme-classes-v2.puml.
+
+class Simulation {
+  + tick()
+  + demarrerTransfert(t : Transfert)
+  + interrompreTransfert(t : Transfert)
+  + aUnTransfert(b : Balise) : boolean
+}
+
+class GestionnaireCommunication {
+  - portee : double
+  - circonference : double
+  + detecter(s : Simulation)
+  + peutCommuniquer(b : Balise, s : Satellite) : boolean
+}
+
+class Transfert {
+  - nombreMesures : int
+  - pasNecessaires : int
+  - pasEcoules : int
+  + avancer()
+  + interrompre()
+  + getProgression() : int
+}
+
+enum EtatTransfert {
+  EN_ATTENTE
+  EN_COURS
+  TERMINE
+}
+
+class Balise {
+  + enAttenteDeTransmission() : boolean
+}
+
+class Satellite {
+  - disponible : boolean
+  + estDisponible() : boolean
+  + recevoir(m : List<Mesure>)
+}
+
+interface Activite
+class Collecte
+class Remontee {
+  - profondeurRetour : double
+}
+class Transmission {
+  - profondeurRetour : double
+}
+
+Simulation *-- "1" GestionnaireCommunication
+Simulation o-- "*" Transfert
+GestionnaireCommunication ..> Transfert : cree
+Transfert --> "1" Balise
+Transfert --> "1" Satellite
+Transfert --> EtatTransfert
+
+Balise --> "1" Activite : etat courant
+Activite <|.. Collecte
+Activite <|.. Remontee
+Activite <|.. Transmission
+
+Collecte ..> Remontee : memoire pleine
+Remontee ..> Transmission : en surface
+Transmission ..> Collecte : memoire videe
+
+note bottom of GestionnaireCommunication
+  Mediator : lui seul connait la regle
+  de communication entre balise et satellite.
+end note
+
+note right of Simulation
+  Evenements envoyes :
+  TransfertDemarreEvent
+  TransfertTermineEvent
+  TransfertInterrompuEvent
+end note
+
+@enduml

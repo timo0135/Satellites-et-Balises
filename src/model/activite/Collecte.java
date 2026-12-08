@@ -1,15 +1,24 @@
 package model.activite;
 
+import model.Position;
 import model.balise.Balise;
 import model.balise.Memoire;
 import model.instrument.Instrument;
 
+/**
+ * La balise se deplace et fait des releves tous les {@code periode} pas.
+ * Apres une transmission, elle redescend d'abord a la profondeur qu'elle avait
+ * quittee, sans mesurer pendant la descente.
+ */
 public class Collecte implements Activite {
 
     public static final int PERIODE_PAR_DEFAUT = 10;
 
     private final int periode;
     private int pas;
+    private final double profondeurCible;
+    private final double vitesseDescente;
+    private boolean enDescente;
 
     public Collecte() {
         this(PERIODE_PAR_DEFAUT);
@@ -20,10 +29,23 @@ public class Collecte implements Activite {
             throw new IllegalArgumentException("La periode doit etre positive");
         }
         this.periode = periode;
+        this.profondeurCible = 0;
+        this.vitesseDescente = VITESSE_VERTICALE_PAR_DEFAUT;
+    }
+
+    public Collecte(double profondeurCible, double vitesseDescente) {
+        this.periode = PERIODE_PAR_DEFAUT;
+        this.profondeurCible = profondeurCible;
+        this.vitesseDescente = vitesseDescente;
+        this.enDescente = true;
     }
 
     @Override
     public void agir(Balise balise) {
+        if (enDescente) {
+            descendre(balise.getPosition());
+            return;
+        }
         balise.getDeplacementActuel().deplacer(balise);
 
         boolean releve = pas % periode == 0; // un releve des le premier pas
@@ -40,10 +62,17 @@ public class Collecte implements Activite {
         }
     }
 
+    private void descendre(Position p) {
+        if (p.getAltitude() > profondeurCible) {
+            p.setAltitude(Math.max(profondeurCible, p.getAltitude() - vitesseDescente));
+        }
+        enDescente = p.getAltitude() > profondeurCible;
+    }
+
     @Override
     public Activite suivante(Balise balise) {
         if (balise.getMemoire().estPleine()) {
-            return new Remontee();
+            return new Remontee(balise.getPosition().getAltitude());
         }
         return this;
     }
@@ -54,5 +83,9 @@ public class Collecte implements Activite {
 
     public int getPas() {
         return pas;
+    }
+
+    public boolean estEnDescente() {
+        return enDescente;
     }
 }

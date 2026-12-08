@@ -14,6 +14,7 @@ import java.util.Map;
 import model.activite.Activite;
 import model.activite.Collecte;
 import model.activite.Remontee;
+import model.activite.Transmission;
 import model.balise.Balise;
 import model.balise.Memoire;
 import model.instrument.CapteurTurbidite;
@@ -27,7 +28,7 @@ import model.instrument.Thermometre;
  * Elle montre aussi son etat interne :
  * <ul>
  * <li>le <b>voyant</b> clignote selon l'activite (vert : collecte, orange :
- * remontee) ;</li>
+ * remontee, bleu : transmission) ;</li>
  * <li>une <b>jauge</b> a droite indique le remplissage de la memoire ;</li>
  * <li>une rangee de <b>pastilles</b> sous la capsule liste ses instruments
  * (T : temperature, S : salinite, C : courant, B : turbidite).</li>
@@ -54,7 +55,8 @@ public class VueBalise extends VueEntite {
 
     private static final Map<Class<? extends Activite>, Color> COULEURS_ACTIVITE = Map.of(
             Collecte.class, new Color(0x3DDC84),
-            Remontee.class, new Color(0xFFA726));
+            Remontee.class, new Color(0xFFA726),
+            Transmission.class, new Color(0x4FC3F7));
 
     private static final Font POLICE_PASTILLE = new Font(Font.SANS_SERIF, Font.BOLD, 8);
 

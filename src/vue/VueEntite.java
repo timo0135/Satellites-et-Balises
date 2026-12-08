@@ -66,6 +66,11 @@ public abstract class VueEntite extends NiShape {
         return entite;
     }
 
+    /** Point de l'ecran qui correspond a la position de l'entite. */
+    public Point ancre() {
+        return new Point(getX() + getWidth() / 2, getY() + ancreY);
+    }
+
     /** Replace la vue sur la position courante de l'entite et memorise la traine. */
     public void synchroniser(Repere repere) {
         Point centre = repere.versEcran(entite.getPosition());
