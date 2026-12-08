@@ -14,6 +14,7 @@ import javax.swing.text.BadLocationException;
 import eventHandler.EventHandler;
 import model.Entite;
 import model.Simulation;
+import model.communication.Transfert;
 import model.evenement.ActiviteChangeeEvent;
 import model.evenement.EntiteAjouteeEvent;
 import model.evenement.EntiteDeplaceeEvent;
@@ -21,6 +22,9 @@ import model.evenement.EntiteSupprimeeEvent;
 import model.evenement.MesureEffectueeEvent;
 import model.evenement.PasDeTempsEvent;
 import model.evenement.SimulationListener;
+import model.evenement.TransfertDemarreEvent;
+import model.evenement.TransfertInterrompuEvent;
+import model.evenement.TransfertTermineEvent;
 import nicellipse.component.NiRectangle;
 
 /**
@@ -36,6 +40,7 @@ import nicellipse.component.NiRectangle;
  * &gt; S1 en (3, 220)                entite deplacee
  * ~ B1 Temperature 12.30 C (t=10)  mesure effectuee par une balise
  * * B1 : Collecte -&gt; Remontee      changement d'activite
+ * = B1 -&gt; S1 : transfert démarre   debut, fin ou interruption d'un transfert
  * -- t=12 --                       fin du pas de temps 12
  * </pre>
  * Des cases a cocher filtrent les types d'evenements, et le journal garde
@@ -52,6 +57,7 @@ public class VueLog extends NiRectangle implements SimulationListener {
     private final JCheckBox deplacements = new JCheckBox("Déplacements", true);
     private final JCheckBox mesures = new JCheckBox("Mesures", true);
     private final JCheckBox activites = new JCheckBox("Activités", true);
+    private final JCheckBox transferts = new JCheckBox("Transferts", true);
     private final JCheckBox pas = new JCheckBox("Pas de temps", true);
 
     public VueLog(int largeur, int hauteur) {
@@ -65,6 +71,7 @@ public class VueLog extends NiRectangle implements SimulationListener {
         commandes.add(deplacements);
         commandes.add(mesures);
         commandes.add(activites);
+        commandes.add(transferts);
         commandes.add(pas);
         commandes.add(vider);
         commandes.setBounds(0, 0, largeur, HAUTEUR_COMMANDES);
@@ -95,7 +102,32 @@ public class VueLog extends NiRectangle implements SimulationListener {
         eventHandler.registerListener(EntiteDeplaceeEvent.class, this);
         eventHandler.registerListener(MesureEffectueeEvent.class, this);
         eventHandler.registerListener(ActiviteChangeeEvent.class, this);
+        eventHandler.registerListener(TransfertDemarreEvent.class, this);
+        eventHandler.registerListener(TransfertTermineEvent.class, this);
+        eventHandler.registerListener(TransfertInterrompuEvent.class, this);
         eventHandler.registerListener(PasDeTempsEvent.class, this);
+    }
+
+    @Override
+    public void transfertDemarre(TransfertDemarreEvent e) {
+        ecrireTransfert(e.getTransfert(), "démarre");
+    }
+
+    @Override
+    public void transfertTermine(TransfertTermineEvent e) {
+        ecrireTransfert(e.getTransfert(), "terminé");
+    }
+
+    @Override
+    public void transfertInterrompu(TransfertInterrompuEvent e) {
+        ecrireTransfert(e.getTransfert(), "interrompu");
+    }
+
+    private void ecrireTransfert(Transfert t, String etape) {
+        if (transferts.isSelected()) {
+            ecrire("= " + t.getBalise().getId() + " -> " + t.getSatellite().getId()
+                    + " : transfert " + etape + " (" + t.getNombreMesures() + " mesures)");
+        }
     }
 
     @Override

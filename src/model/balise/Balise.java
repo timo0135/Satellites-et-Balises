@@ -9,6 +9,7 @@ import model.Position;
 import model.Simulation;
 import model.activite.Activite;
 import model.activite.Collecte;
+import model.activite.Transmission;
 import model.deplacement.Deplacement;
 import model.evenement.ActiviteChangeeEvent;
 import model.evenement.MesureEffectueeEvent;
@@ -74,6 +75,11 @@ public class Balise extends Entite {
             simulation.getEventHandler()
                     .send(new ActiviteChangeeEvent(simulation, this, ancienne, suivante));
         }
+    }
+
+    /** Vrai quand la balise est en surface avec des donnees a transmettre. */
+    public boolean enAttenteDeTransmission() {
+        return activite instanceof Transmission && !memoire.estVide();
     }
 
     public Contexte creerContexte() {

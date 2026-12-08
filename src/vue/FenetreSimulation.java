@@ -25,7 +25,8 @@ public class FenetreSimulation {
 
     public FenetreSimulation(Simulation simulation, Repere repere) {
         VueSimulation vue = new VueSimulation(repere);
-        vue.enregistrer(Satellite.class, VueSatellite::new);
+        double portee = simulation.getGestionnaire().getPortee();
+        vue.enregistrer(Satellite.class, satellite -> new VueSatellite(satellite, portee));
         vue.enregistrer(Balise.class, VueBalise::new);
         vue.setLocation(0, HAUTEUR_BARRE);
         vue.suivre(simulation);
