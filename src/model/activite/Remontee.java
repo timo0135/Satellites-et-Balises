@@ -3,12 +3,10 @@ package model.activite;
 import model.Position;
 import model.balise.Balise;
 
-/** Remontee vers la surface, en vue de transmettre les donnees. */
 public class Remontee implements Activite {
     private final double profondeurRetour;
     private final double vitesse;
 
-    /** @param profondeurRetour altitude a retrouver apres la transmission */
     public Remontee(double profondeurRetour) {
         this(profondeurRetour, VITESSE_VERTICALE_PAR_DEFAUT);
     }
