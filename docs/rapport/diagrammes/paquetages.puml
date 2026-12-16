@@ -1,0 +1,21 @@
+@startuml paquetages
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+
+package app
+package vue
+package persistance
+package model
+package eventHandler
+package nicellipse
+app ..> vue
+app ..> persistance
+vue ..> model
+vue ..> persistance
+vue ..> nicellipse
+persistance ..> model
+model ..> eventHandler
+vue ..> eventHandler
+@enduml

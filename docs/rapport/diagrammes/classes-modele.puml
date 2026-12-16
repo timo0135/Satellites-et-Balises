@@ -1,0 +1,95 @@
+@startuml classes-modele
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+hide empty members
+skinparam nodesep 25
+skinparam ranksep 55
+class Simulation {
+  - tempsCourant : int
+  + tick()
+  + ajouter(e : Entite)
+  + supprimer(id : String)
+}
+abstract class Entite {
+  - id : String
+  + {abstract} mettreAJour(s : Simulation)
+}
+class Position
+class Satellite {
+  - disponible : boolean
+  + recevoir(mesures)
+}
+interface Orbite {
+  + avancer(s : Satellite)
+}
+class OrbiteCirculaire
+class Geostationnaire
+class Balise {
+  + equiper(i : Instrument)
+  + changerDeplacement(d : Deplacement)
+  + changerActivite(a : Activite)
+}
+class Memoire {
+  - capacite : int
+}
+interface Deplacement {
+  + deplacer(b : Balise)
+}
+class Horizontal
+class Vertical
+class Sinusoidal
+class ProfondeurFixe
+class Immobile
+interface Activite {
+  + agir(b : Balise)
+  + suivante(b : Balise) : Activite
+}
+class Collecte
+class Remontee
+class Transmission
+interface Instrument {
+  + mesurer(c : Contexte) : Mesure
+}
+abstract class Mesure {
+  - instant : double
+  - lieu : Position
+}
+class GestionnaireCommunication {
+  + detecter(s : Simulation)
+  + peutCommuniquer(b, s) : boolean
+}
+class Transfert {
+  + avancer()
+  + interrompre()
+}
+
+Simulation o-- "*" Entite
+Simulation o-- "*" Transfert
+Simulation --> GestionnaireCommunication
+Entite <|-- Satellite
+Entite <|-- Balise
+Entite *-- Position
+Satellite --> Orbite
+Orbite <|.. OrbiteCirculaire
+Orbite <|.. Geostationnaire
+Balise *-- Memoire
+Balise --> Deplacement
+Balise --> Activite
+Balise o-- "*" Instrument
+Memoire o-- "*" Mesure
+Satellite o-- "*" Mesure : reçues
+Deplacement <|.. Horizontal
+Deplacement <|.. Vertical
+Deplacement <|.. Sinusoidal
+Deplacement <|.. ProfondeurFixe
+Deplacement <|.. Immobile
+Activite <|.. Collecte
+Activite <|.. Remontee
+Activite <|.. Transmission
+Instrument ..> Mesure : produit
+Transfert --> Balise
+Transfert --> Satellite
+note bottom of Instrument : Thermometre, Salinometre,\nCourantometre, CapteurTurbidite
+note bottom of Mesure : une sous-classe par\ntype de donnée
+@enduml
