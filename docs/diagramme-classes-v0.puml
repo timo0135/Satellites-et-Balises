@@ -218,52 +218,6 @@ Representation <|.. RepresentationBalise
 Representation <|.. RepresentationSatellite
 
 ' =====================================================
-' LANGAGE : Composite + Visitor + Factory (a venir)
-' =====================================================
-package "langage" {
-  class Programme {
-    - instructions : List<Instruction>
-  }
-  interface Instruction {
-    + accepter(v : Visiteur)
-  }
-  class Creer
-  class Supprimer
-  class Configurer
-  class Equiper
-  class ChangerComportement
-  class Personnaliser
-
-  interface Visiteur {
-    + visiter(c : Creer)
-    + visiter(s : Supprimer)
-    + visiter(c : Configurer)
-    + visiter(e : Equiper)
-    + visiter(c : ChangerComportement)
-    + visiter(p : Personnaliser)
-  }
-  class Interpreteur {
-    - simulation : Simulation
-  }
-  class Registre {
-    + enregistrer(nom : String, f : Fabrique)
-    + creer(nom : String) : Object
-  }
-}
-
-Programme *-- "*" Instruction
-Instruction <|.. Creer
-Instruction <|.. Supprimer
-Instruction <|.. Configurer
-Instruction <|.. Equiper
-Instruction <|.. ChangerComportement
-Instruction <|.. Personnaliser
-Instruction ..> Visiteur : accepte
-Visiteur <|.. Interpreteur
-Interpreteur --> Simulation : pilote
-Interpreteur --> Registre : fabrique
-
-' =====================================================
 ' PERSISTANCE : Memento (a venir)
 ' =====================================================
 package "persistance" {
@@ -280,11 +234,10 @@ package "persistance" {
 
 Simulation ..> EtatSimulation : produit / restaure
 Sauvegarde ..> EtatSimulation
-Sauvegarde ..> Registre : reconstruit via
 
 note bottom of vue
   Pas encore codes : VueSimulation, Representation*,
-  le package langage et le package persistance.
+  le package persistance.
   Simulation.exporterEtat() / restaurer() non plus.
 end note
 

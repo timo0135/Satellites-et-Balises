@@ -107,16 +107,6 @@ package "vue" {
 }
 
 ' =====================================================
-' LANGAGE : Composite + Visitor + Factory (a venir)
-' =====================================================
-package "langage" {
-  class Registre {
-  }
-  class Interpreteur {
-  }
-}
-
-' =====================================================
 ' PERSISTANCE : Memento (a venir)
 ' =====================================================
 package "persistance" {
@@ -128,9 +118,7 @@ package "persistance" {
 
 Simulation .down.> EtatSimulation : produit / restaure
 Sauvegarde .up.> EtatSimulation
-Sauvegarde .down.> Registre : reconstruit via
 
-Interpreteur -up-> Simulation : pilote
 
 Simulation *-- "1" EventHandler
 EventHandler ..> AbstractEvent : send

@@ -37,12 +37,6 @@ target/
 build/
 .gradle/
 
-### ANTLR (fichiers generes) ###
-gen/
-generated-sources/
-*.tokens
-*.interp
-
 ### Java ###
 *.class
 *.log

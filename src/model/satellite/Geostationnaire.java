@@ -1,5 +1,6 @@
 package model.satellite;
 
+/** Le satellite reste au-dessus du meme point. */
 public class Geostationnaire implements Orbite {
 
     @Override

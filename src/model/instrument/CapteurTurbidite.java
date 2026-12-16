@@ -3,6 +3,7 @@ package model.instrument;
 import model.mesure.Mesure;
 import model.mesure.MesureTurbidite;
 
+/** Turbidite : forte pres de la surface, elle diminue avec la profondeur (modele simplifie). */
 public class CapteurTurbidite implements Instrument {
 
     @Override

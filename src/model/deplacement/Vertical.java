@@ -22,6 +22,12 @@ public class Vertical implements Deplacement {
         this.altitudeMax = altitudeMax;
     }
 
+    /** Reconstruit le deplacement avec son sens courant (-1 ou +1). */
+    public Vertical(double vitesse, double altitudeMin, double altitudeMax, int sens) {
+        this(vitesse, altitudeMin, altitudeMax);
+        this.sens = sens;
+    }
+
     @Override
     public void deplacer(Balise balise) {
         Position p = balise.getPosition();

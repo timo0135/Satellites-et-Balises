@@ -3,6 +3,7 @@ package model.activite;
 import model.Position;
 import model.balise.Balise;
 
+/** La balise monte vers la surface, puis passe en transmission. */
 public class Remontee implements Activite {
     private final double profondeurRetour;
     private final double vitesse;

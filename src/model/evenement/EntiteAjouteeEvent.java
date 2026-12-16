@@ -4,6 +4,7 @@ import eventHandler.AbstractEvent;
 import model.Entite;
 import model.Simulation;
 
+/** Une entite vient d'etre ajoutee a la simulation. */
 public class EntiteAjouteeEvent extends AbstractEvent {
 	private static final long serialVersionUID = 1L;
 

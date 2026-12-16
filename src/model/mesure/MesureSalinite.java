@@ -2,6 +2,7 @@ package model.mesure;
 
 import model.Position;
 
+/** Salinite en g/kg. */
 public class MesureSalinite extends Mesure {
     private final double salinite;
 

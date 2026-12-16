@@ -21,6 +21,13 @@ public class Sinusoidal implements Deplacement {
         this.altitudeCentre = altitudeCentre;
     }
 
+    /** Reconstruit le deplacement a l'endroit ou il en etait de son oscillation. */
+    public Sinusoidal(double vitesseX, double amplitude, double periode, double altitudeCentre,
+                      int pas) {
+        this(vitesseX, amplitude, periode, altitudeCentre);
+        this.pas = pas;
+    }
+
     @Override
     public void deplacer(Balise balise) {
         pas++;

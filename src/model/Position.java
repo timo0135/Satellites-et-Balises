@@ -1,5 +1,6 @@
 package model;
 
+/** Position dans le monde vu de cote : longitude (horizontal) et altitude (0 = surface de la mer). */
 public class Position {
     private double longitude;
     private double altitude;

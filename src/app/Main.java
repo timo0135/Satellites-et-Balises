@@ -1,5 +1,8 @@
 package app;
 
+import java.io.IOException;
+import java.nio.file.Path;
+
 import javax.swing.SwingUtilities;
 
 import model.Simulation;
@@ -19,17 +22,32 @@ import model.instrument.Thermometre;
 import model.satellite.Geostationnaire;
 import model.satellite.OrbiteCirculaire;
 import model.satellite.Satellite;
+import persistance.Archiviste;
+import persistance.MementoSimulation;
+import persistance.Sauvegarde;
 import vue.FenetreSimulation;
 import vue.Repere;
 
 public class Main {
     private static final double LARGEUR_MONDE = 1000;
 
-    public static void main(String[] args) {
+    /**
+     * Sans argument : la demonstration. Avec un fichier « .sauvegarde » : la
+     * simulation reprend, en pause.
+     */
+    public static void main(String[] args) throws IOException {
+        if (args.length == 0) {
+            ouvrir(creerSimulation(), true);
+        } else {
+            MementoSimulation memento = new Sauvegarde().lire(Path.of(args[0]));
+            ouvrir(new Archiviste().restaurer(memento), false);
+        }
+    }
+
+    private static void ouvrir(Simulation simulation, boolean enMarche) {
         SwingUtilities.invokeLater(() -> {
-            Simulation simulation = creerSimulation();
             Repere repere = new Repere(LARGEUR_MONDE, -300, 300, 1000, 600);
-            new FenetreSimulation(simulation, repere).ouvrir();
+            new FenetreSimulation(simulation, repere, enMarche).ouvrir();
         });
     }
 

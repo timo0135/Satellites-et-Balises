@@ -6,6 +6,7 @@ import model.Simulation;
 import model.balise.Balise;
 import model.satellite.Satellite;
 
+/** Mediateur entre balises et satellites : demarre un transfert quand les conditions sont reunies et l'interrompt quand elles ne le sont plus. */
 public class GestionnaireCommunication {
     public static final double PORTEE_PAR_DEFAUT = 100;
     public static final double CIRCONFERENCE_PAR_DEFAUT = 1000;
@@ -49,6 +50,10 @@ public class GestionnaireCommunication {
                 - satellite.getPosition().getLongitude()) % circonference;
         double distance = Math.min(ecart, circonference - ecart);
         return balise.getPosition().getAltitude() >= 0 && distance <= portee;
+    }
+
+    public double getCirconference() {
+        return circonference;
     }
 
     public double getPortee() {

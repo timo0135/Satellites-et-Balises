@@ -18,8 +18,26 @@ public class Transfert {
         this.balise = balise;
         this.satellite = satellite;
         this.nombreMesures = balise.getMemoire().taille();
-        this.pasNecessaires = Math.max(1, (nombreMesures + DEBIT - 1) / DEBIT);
+        this.pasNecessaires = pasNecessaires(nombreMesures);
         satellite.setDisponible(false);
+    }
+
+    /**
+     * Reconstruit un transfert en cours. La disponibilite du satellite n'est
+     * pas modifiee : elle est restauree avec le satellite.
+     */
+    public Transfert(Balise balise, Satellite satellite, int nombreMesures, int pasEcoules,
+                     EtatTransfert etat) {
+        this.balise = balise;
+        this.satellite = satellite;
+        this.nombreMesures = nombreMesures;
+        this.pasNecessaires = pasNecessaires(nombreMesures);
+        this.pasEcoules = pasEcoules;
+        this.etat = etat;
+    }
+
+    private static int pasNecessaires(int nombreMesures) {
+        return Math.max(1, (nombreMesures + DEBIT - 1) / DEBIT);
     }
 
     public void avancer() {
@@ -59,6 +77,10 @@ public class Transfert {
 
     public int getNombreMesures() {
         return nombreMesures;
+    }
+
+    public int getPasEcoules() {
+        return pasEcoules;
     }
 
     /** Avancement en pourcentage. */
